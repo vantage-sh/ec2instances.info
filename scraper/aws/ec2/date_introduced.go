@@ -129,54 +129,19 @@ var dateIntroducedFallback = map[string]timelineEntry{
 		ReleaseMonth: "June",
 		ReleaseYear:  2024,
 	},
-	// Temporary until t8i lands in instancetyp.es/timeline.json.
-	// https://aws.amazon.com/about-aws/whats-new/2026/09/ec2-t8i-instances-ga/
-	// https://aws.amazon.com/blogs/aws/new-low-cost-burstable-amazon-ec2-t8i-instances-are-generally-available/
-	"t8i.nano": {
-		ReleaseMonth: "September",
-		ReleaseYear:  2026,
-		Announcement: timelineSource{Published: strPtr("Sep 17, 2026")},
-		BlogPost:     timelineSource{Published: strPtr("Sep 17, 2026")},
-	},
-	"t8i.micro": {
-		ReleaseMonth: "September",
-		ReleaseYear:  2026,
-		Announcement: timelineSource{Published: strPtr("Sep 17, 2026")},
-		BlogPost:     timelineSource{Published: strPtr("Sep 17, 2026")},
-	},
-	"t8i.small": {
-		ReleaseMonth: "September",
-		ReleaseYear:  2026,
-		Announcement: timelineSource{Published: strPtr("Sep 17, 2026")},
-		BlogPost:     timelineSource{Published: strPtr("Sep 17, 2026")},
-	},
-	"t8i.medium": {
-		ReleaseMonth: "September",
-		ReleaseYear:  2026,
-		Announcement: timelineSource{Published: strPtr("Sep 17, 2026")},
-		BlogPost:     timelineSource{Published: strPtr("Sep 17, 2026")},
-	},
-	// Temporary until t9g lands in instancetyp.es/timeline.json.
-	// https://aws.amazon.com/about-aws/whats-new/2026/11/ec2-t9g-instances-ga/
-	"t9g.nano": {
+	// No dedicated What's New for the instance sizes; AWS instance-types doc history
+	// lists November 23, 2026. UltraServers GA earlier (Dec 2, 2025).
+	// https://docs.aws.amazon.com/ec2/latest/instancetypes/doc-history.html
+	// https://aws.amazon.com/about-aws/whats-new/2025/12/amazon-ec2-trn3-ultraservers/
+	"trn3.3xlarge": {
 		ReleaseMonth: "November",
 		ReleaseYear:  2026,
-		Announcement: timelineSource{Published: strPtr("Nov 20, 2026")},
+		Announcement: timelineSource{Published: strPtr("Nov 23, 2026")},
 	},
-	"t9g.micro": {
+	"trn3.48xlarge": {
 		ReleaseMonth: "November",
 		ReleaseYear:  2026,
-		Announcement: timelineSource{Published: strPtr("Nov 20, 2026")},
-	},
-	"t9g.small": {
-		ReleaseMonth: "November",
-		ReleaseYear:  2026,
-		Announcement: timelineSource{Published: strPtr("Nov 20, 2026")},
-	},
-	"t9g.medium": {
-		ReleaseMonth: "November",
-		ReleaseYear:  2026,
-		Announcement: timelineSource{Published: strPtr("Nov 20, 2026")},
+		Announcement: timelineSource{Published: strPtr("Nov 23, 2026")},
 	},
 }
 
