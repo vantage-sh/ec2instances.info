@@ -326,10 +326,40 @@ func processEC2Data(
 	addMaxPodsInfo(instancesHashmap)
 
 	// Add savings plans pricing
-	for region, skuMap := range savingsPlanData() {
+	applySavingsPlanPricing(savingsPlanData(), sku2SkuData)
+
+	// Clean up empty regions and set the regions map for non-empty regions
+	for _, instance := range instancesHashmap {
+		instance.Regions = cleanEmptyRegions(instance.Pricing, regionDescriptions)
+	}
+
+	// Save the instances
+	sortedInstances := make([]*EC2Instance, 0, len(instancesHashmap))
+	for _, instance := range instancesHashmap {
+		sortedInstances = append(sortedInstances, instance)
+	}
+	sort.Slice(sortedInstances, func(i, j int) bool {
+		return sortedInstances[i].InstanceType < sortedInstances[j].InstanceType
+	})
+	fp := "www/instances.json"
+	if china {
+		fp = "www/instances-cn.json"
+	}
+	utils.SaveInstances(sortedInstances, fp)
+}
+
+// applySavingsPlanPricing writes savings plan rates onto each SKU's instance
+// pricing. Only shared-tenancy (BoxUsage) SKUs are used: dedicated SKUs map to
+// the same instance and platform, so including them lets the higher dedicated
+// rate overwrite the shared one depending on map iteration order.
+func applySavingsPlanPricing(
+	savingsPlanData map[string]map[string]map[string]float64,
+	sku2SkuData map[string]ec2SkuData,
+) {
+	for region, skuMap := range savingsPlanData {
 		for sku, termMap := range skuMap {
 			skuInfo, ok := sku2SkuData[sku]
-			if !ok {
+			if !ok || !skuInfo.hasBoxUsage {
 				continue
 			}
 			for term, price := range termMap {
@@ -358,23 +388,4 @@ func processEC2Data(
 			}
 		}
 	}
-
-	// Clean up empty regions and set the regions map for non-empty regions
-	for _, instance := range instancesHashmap {
-		instance.Regions = cleanEmptyRegions(instance.Pricing, regionDescriptions)
-	}
-
-	// Save the instances
-	sortedInstances := make([]*EC2Instance, 0, len(instancesHashmap))
-	for _, instance := range instancesHashmap {
-		sortedInstances = append(sortedInstances, instance)
-	}
-	sort.Slice(sortedInstances, func(i, j int) bool {
-		return sortedInstances[i].InstanceType < sortedInstances[j].InstanceType
-	})
-	fp := "www/instances.json"
-	if china {
-		fp = "www/instances-cn.json"
-	}
-	utils.SaveInstances(sortedInstances, fp)
 }
