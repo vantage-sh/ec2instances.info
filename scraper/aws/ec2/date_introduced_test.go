@@ -104,3 +104,15 @@ func TestDateIntroducedFallbackResolve(t *testing.T) {
 		}
 	}
 }
+
+func TestFamilyIntroducedDate(t *testing.T) {
+	for _, family := range []string{"x9g", "x9gd", "i9g", "i9ge"} {
+		got, ok := familyIntroducedDate(family)
+		if !ok || got != "2026-12-01" {
+			t.Errorf("familyIntroducedDate(%s) = (%q, %v), want (2026-12-01, true)", family, got, ok)
+		}
+	}
+	if _, ok := familyIntroducedDate("r9g"); ok {
+		t.Errorf("familyIntroducedDate(r9g) = true, want false")
+	}
+}
