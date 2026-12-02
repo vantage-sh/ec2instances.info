@@ -186,13 +186,9 @@ export default function Filters<DataKey extends keyof typeof columnData>({
 
     let pricingUnitOptionsCpy = pricingUnitOptions;
     if (ecuRename) {
-        pricingUnitOptionsCpy = [...pricingUnitOptionsCpy];
-        for (const option of pricingUnitOptionsCpy) {
-            if (option.value === "ecu") {
-                option.label = ecuRename;
-                break;
-            }
-        }
+        pricingUnitOptionsCpy = pricingUnitOptions.map((option) =>
+            option.value === "ecu" ? { ...option, label: ecuRename } : option,
+        );
     }
     if (hideEcu) {
         pricingUnitOptionsCpy = pricingUnitOptionsCpy.filter(
