@@ -145,6 +145,18 @@ var dateIntroducedFallback = map[string]timelineEntry{
 	},
 }
 
+// Families absent from instancetyp.es/timeline.json. Every size shares the GA date.
+// https://aws.amazon.com/about-aws/whats-new/2026/12/memory-optimized-ec2-x9g-x9gd-instances/
+// https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-i9g-and-i9ge-instances/
+func familyIntroducedDate(family string) (string, bool) {
+	switch family {
+	case "x9g", "x9gd", "i9g", "i9ge":
+		return "2026-12-01", true
+	default:
+		return "", false
+	}
+}
+
 func parsePublishedDate(s string) (string, bool) {
 	s = strings.TrimSpace(s)
 	if s == "" {
@@ -206,19 +218,13 @@ func addDateIntroduced(instances map[string]*EC2Instance) {
 		if !ok {
 			fallback, ok := dateIntroducedFallback[instanceType]
 			if !ok {
-				// Temporary until r9g/r9gd land in instancetyp.es/timeline.json.
-				// https://aws.amazon.com/about-aws/whats-new/2026/08/amazon-ec2-r9g-and-r9gd-memory-optimized-instances-are-now-available/
 				family := strings.SplitN(instanceType, ".", 2)[0]
-				if family != "r9g" && family != "r9gd" {
-					utils.SendWarning("Date introduced data missing for", instanceType)
+				if d, ok := familyIntroducedDate(family); ok {
+					instance.DateIntroduced = &d
 					continue
 				}
-				fallback = timelineEntry{
-					ReleaseMonth: "August",
-					ReleaseYear:  2026,
-					Announcement: timelineSource{Published: strPtr("Aug 31, 2026")},
-					BlogPost:     timelineSource{Published: strPtr("Aug 31, 2026")},
-				}
+				utils.SendWarning("Date introduced data missing for", instanceType)
+				continue
 			}
 			entry = fallback
 		}
