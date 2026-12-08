@@ -193,21 +193,25 @@ export function getPricingSorter(
             );
             return value === -1 ? undefined : value;
         },
-        ...makeCellWithRegexSorter("pricing", (info) => {
-            const pricing = info.row.original.pricing;
-            if (!convertToPrice) return getter(pricing?.[selectedRegion]);
-            const price = getter(pricing?.[selectedRegion]);
-            if (isNaN(Number(price)) || price === "0") return undefined;
-            return calculateAndFormatCost(
-                price,
-                info.row.original,
-                pricingUnit,
-                costDuration,
-                selectedRegion,
-                currency,
-                pricePrecision,
-            );
-        }),
+        ...makeCellWithRegexSorter(
+            "pricing",
+            (info) => {
+                const pricing = info.row.original.pricing;
+                if (!convertToPrice) return getter(pricing?.[selectedRegion]);
+                const price = getter(pricing?.[selectedRegion]);
+                if (isNaN(Number(price)) || price === "0") return undefined;
+                return calculateAndFormatCost(
+                    price,
+                    info.row.original,
+                    pricingUnit,
+                    costDuration,
+                    selectedRegion,
+                    currency,
+                    pricePrecision,
+                );
+            },
+            convertToPrice,
+        ),
     } satisfies Partial<ColumnDef<EC2Instance>>;
 }
 
