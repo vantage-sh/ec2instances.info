@@ -114,20 +114,24 @@ function getPricingSorter(
                 currency,
             );
         },
-        ...makeCellWithRegexSorter("pricing", (info) => {
-            const pricing = info.row.original.pricing;
-            const price = getter(pricing?.[selectedRegion]);
-            if (isNaN(Number(price)) || !price) return undefined;
-            return calculateCost(
-                price,
-                info.row.original,
-                pricingUnit,
-                costDuration,
-                selectedRegion,
-                currency,
-                pricePrecision,
-            );
-        }),
+        ...makeCellWithRegexSorter(
+            "pricing",
+            (info) => {
+                const pricing = info.row.original.pricing;
+                const price = getter(pricing?.[selectedRegion]);
+                if (isNaN(Number(price)) || !price) return undefined;
+                return calculateCost(
+                    price,
+                    info.row.original,
+                    pricingUnit,
+                    costDuration,
+                    selectedRegion,
+                    currency,
+                    pricePrecision,
+                );
+            },
+            true,
+        ),
     } satisfies Partial<ColumnDef<Instance>>;
 }
 

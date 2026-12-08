@@ -252,19 +252,23 @@ function getPricingSorter(
             );
             return value === -1 ? undefined : value;
         },
-        ...makeCellWithRegexSorter("pricing", (info) => {
-            const pricing = info.row.original.pricing;
-            const price = getter(pricing?.[selectedRegion]);
-            if (isNaN(Number(price))) return undefined;
-            return calculateAndFormatCost(
-                price,
-                info.row.original,
-                pricingUnit,
-                costDuration,
-                currency,
-                pricePrecision,
-            );
-        }),
+        ...makeCellWithRegexSorter(
+            "pricing",
+            (info) => {
+                const pricing = info.row.original.pricing;
+                const price = getter(pricing?.[selectedRegion]);
+                if (isNaN(Number(price))) return undefined;
+                return calculateAndFormatCost(
+                    price,
+                    info.row.original,
+                    pricingUnit,
+                    costDuration,
+                    currency,
+                    pricePrecision,
+                );
+            },
+            true,
+        ),
     } satisfies Partial<ColumnDef<AzureInstance>>;
 }
 

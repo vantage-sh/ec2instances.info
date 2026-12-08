@@ -201,9 +201,13 @@ export function regex<Instance, Value>(opts: {
     };
 }
 
+const COMPARISON_PREFIX = /^\s*[<>]/;
+const PRICE_NUMBER = /\d[\d,]*(\.\d+)?/;
+
 export function makeCellWithRegexSorter<Instance>(
     accessorKey: keyof Instance,
     cellGet: (cell: { getValue: () => any; row: Row<Instance> }) => any,
+    isPrice = false,
 ): {
     cell: (info: { getValue: () => any; row: Row<Instance> }) => any;
     filterFn: (
@@ -212,16 +216,30 @@ export function makeCellWithRegexSorter<Instance>(
         filterValue: string,
     ) => boolean;
 } {
+    const getCell = (row: Row<Instance>) =>
+        cellGet({
+            getValue: () => row.original[accessorKey],
+            row,
+        });
+    const textFilter = regex<Instance, string>({ accessorKey, getCell });
+
     return {
         cell: cellGet,
-        filterFn: regex({
-            accessorKey,
-            getCell: (row) =>
-                cellGet({
-                    getValue: () => row.original[accessorKey],
-                    row,
-                }),
-        }),
+        filterFn: (row, columnId, filterValue) => {
+            if (!isPrice || !COMPARISON_PREFIX.test(filterValue)) {
+                return textFilter(row, columnId, filterValue);
+            }
+            // Compare against the price as displayed, so the selected
+            // duration, pricing unit and currency all apply.
+            const cell = String(getCell(row));
+            const price = cell.match(PRICE_NUMBER)?.[0];
+            if (!price) return false;
+            return runCachedEval(
+                filterValue,
+                Number(price.replaceAll(",", "")),
+                cell,
+            );
+        },
     };
 }
 
