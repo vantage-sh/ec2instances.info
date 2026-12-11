@@ -56,7 +56,7 @@ function mergeGSettings(state: StateDump, encodedGSettings: string) {
             // We can just use the filter presuming its a string.
             migrateString("filter", "filter");
 
-            // selected is a comma seperated list of IDs.
+            // selected is a comma separated list of IDs.
             if (typeof gSettings.selected === "string")
                 state.selected = splitRemovingBlanks(gSettings.selected, ",");
         }
