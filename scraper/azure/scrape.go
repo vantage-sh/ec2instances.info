@@ -168,7 +168,7 @@ var COPY_KEYS = map[string]map[string]string{
 		"perhourhybridbenefit":                  "hybridbenefit",                 // 1.874,
 		"perhouroneyearreservedhybridbenefit":   "yrTerm1Standard.hybridbenefit", // 1.10559,
 		"perhourthreeyearreservedhybridbenefit": "yrTerm3Standard.hybridbenefit", // 0.71206,
-		"perunitoneyearsavingshybridbenefit":    "yrTerm3Savings.hybridbenefit",  // 1.26832,
+		"perunitoneyearsavingshybridbenefit":    "yrTerm1Savings.hybridbenefit",  // 1.26832,
 		"perunitthreeyearsavingshybridbenefit":  "yrTerm3Savings.hybridbenefit",  // 0.88771,
 		"perhourpaygoneyearsubscription":        "yrTerm1Standard.subscription",  // 1.9361,
 		"perhourpaygthreeyearsubscription":      "yrTerm3Standard.subscription",  // 1.9154,
